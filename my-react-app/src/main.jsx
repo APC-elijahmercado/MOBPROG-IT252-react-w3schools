@@ -1,23 +1,48 @@
-import { createRoot } from 'react-dom/client'
+import { useState, useMemo } from 'react';
+import { createRoot } from 'react-dom/client';
 
-const users = [
-  { id: 1, name: 'John', age: 30 },
-  { id: 2, name: 'Jane', age: 25 },
-  { id: 3, name: 'Bob', age: 35 }
-];
+const App = () => {
+  const [count, setCount] = useState(0);
+  const [todos, setTodos] = useState([]);
+  
+  const calculation = useMemo(() => expensiveCalculation(count), [count]);
 
-function UserList() {
+  const increment = () => {
+    setCount((c) => c + 1);
+  };
+  const addTodo = () => {
+    setTodos((t) => [...t, "New Todo"]);
+  };
+
   return (
-    <ul>
-      {users.map(user => 
-        <li key={user.id}>
-          {user.name} is {user.age} years old
-        </li>
-      )}
-    </ul>
+    <div>
+      <div>
+        <h2>My Todos</h2>
+        {todos.map((todo, index) => {
+          return <p key={index}>{todo}</p>;
+        })}
+        <button onClick={addTodo}>Add Todo</button>
+      </div>
+      <hr />
+      <div>
+        Count: {count}
+        <button onClick={increment}>+</button>
+        <h2>Expensive Calculation</h2>
+        {calculation}
+        <p>With useMemo, the expensive function now only executes when Count changes, not when adding a Todo.</p>
+      </div>
+    </div>
   );
-}
+};
+
+const expensiveCalculation = (num) => {
+  console.log("Calculating...");
+  for (let i = 0; i < 1000000000; i++) {
+    num += 1;
+  }
+  return num;
+};
 
 createRoot(document.getElementById('root')).render(
-  <UserList />
-)
+  <App />
+);
