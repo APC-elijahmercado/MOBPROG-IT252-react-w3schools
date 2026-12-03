@@ -9,7 +9,7 @@ const Home = () => {
         School of Computing and Information Technologies
       </p>
       <h1 style={{ fontSize: '2.5rem', margin: '0.5rem 0 1rem' }}>
-        Hi, I&apos;m Elijah Roman F. Mercado — Aspiring Developer
+        Hi, I&apos;m Elijah Roman F. Mercado | Aspiring Developer
       </h1>
       <p style={{ maxWidth: '650px', fontSize: '1.1rem', marginBottom: '2rem', opacity: 0.9 }}>
         2nd Year BSIT student at Asia Pacific College (Makati City). Focused on building practical Python utilities and clean, mobile-responsive web applications.
@@ -21,7 +21,7 @@ const Home = () => {
           <button className="btn-primary">Explore My Projects</button>
         </Link>
         <Link to="/contact">
-          <button className="btn-gold">Hire for OJT / Internship</button>
+          <button className="btn-gold">Send a Message</button>
         </Link>
       </div>
     </section>
