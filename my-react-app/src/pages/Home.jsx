@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-// 1. Landing section introducing APC student profile and OJT focus
+// 1. Landing section introducing APC student profile
 const Home = () => {
   return (
     <section style={{ padding: '2rem 0' }}>
@@ -9,7 +9,7 @@ const Home = () => {
         School of Computing and Information Technologies
       </p>
       <h1 style={{ fontSize: '2.5rem', margin: '0.5rem 0 1rem' }}>
-        Hi, I&apos;m Elijah Roman F. Mercado | Aspiring Developer
+        Hi, I&apos;m Elijah Roman F. Mercado | Code &amp; Systems Builder
       </h1>
       <p style={{ maxWidth: '650px', fontSize: '1.1rem', marginBottom: '2rem', opacity: 0.9 }}>
         2nd Year BSIT student at Asia Pacific College (Makati City). Focused on building practical Python utilities and clean, mobile-responsive web applications.
