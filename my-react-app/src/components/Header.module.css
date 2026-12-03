@@ -1,1 +1,54 @@
-/* This is a single line comment */
+/* 1. Scoped navigation bar layout */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1a1a1a;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 2. Brand, navigation links, and theme button styles */
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f2a900;
+  text-decoration: none;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #f2a900;
+}
+
+.themeBtn {
+  background: #333333;
+  color: #ffffff;
+  border: 1px solid #555555;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+
+/* 3. Mobile stacking rule */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+}
