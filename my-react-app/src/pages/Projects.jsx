@@ -80,9 +80,11 @@ const Projects = () => {
         ))}
       </div>
 
-      {selectedProject && (
-        <Modal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      )}
+      <Modal
+        isOpen={Boolean(selectedProject)}
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };
