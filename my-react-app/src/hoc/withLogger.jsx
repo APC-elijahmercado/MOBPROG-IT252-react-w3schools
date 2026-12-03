@@ -1,1 +1,19 @@
-{/* This is a single line comment */}
+import React, { useEffect } from 'react';
+
+// 1. Higher-Order Component factory function
+const withLogger = (WrappedComponent, componentName) => {
+  const WithLoggerComponent = (props) => {
+    // 2. Log mount/view event when component renders
+    useEffect(() => {
+      console.log(`[Analytics] Recruiter viewed: ${componentName} (${props.title || ''})`);
+    }, [props.title]);
+
+    // 3. Forward all props to wrapped component
+    return <WrappedComponent {...props} />;
+  };
+
+  WithLoggerComponent.displayName = `withLogger(${componentName})`;
+  return WithLoggerComponent;
+};
+
+export default withLogger;
