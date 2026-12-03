@@ -15,7 +15,7 @@ const themeReducer = (state, action) => {
 
 // 3. Provider component wrapping children with state and dispatch
 export const ThemeProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: true });
 
   return (
     <ThemeContext.Provider value={{ state, dispatch }}>
