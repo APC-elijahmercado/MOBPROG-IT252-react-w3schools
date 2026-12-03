@@ -1,10 +1,41 @@
-$apc-blue: #003366; 
-$apc-gold: #f2a900; 
-$mobile-breakpoint: 768px; 
- 
-.apc-banner { 
-  background-color: $apc-blue; 
-  color: $apc-gold; 
-  padding: 1rem; 
-  text-align: center; 
+// 1. APC brand color tokens and responsive breakpoint
+$apc-blue: #003366;
+$apc-gold: #f2a900;
+$apc-dark-blue: #002244;
+$mobile-breakpoint: 768px;
+
+// 2. Banner and button styles using Sass variables and nesting
+.apc-banner {
+  background-color: $apc-blue;
+  color: $apc-gold;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 3px solid $apc-gold;
+}
+
+.btn-primary {
+  background-color: $apc-blue;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $apc-dark-blue;
+  }
+}
+
+.btn-gold {
+  background-color: $apc-gold;
+  color: $apc-blue;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
 }
