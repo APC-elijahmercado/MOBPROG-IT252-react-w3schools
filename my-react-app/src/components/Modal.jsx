@@ -8,10 +8,9 @@ const Modal = ({ isOpen, onClose, project }) => {
   // 1. Guard clause for closed modal or missing project data
   if (!isOpen || !project) return null;
 
-  const modalRoot = document.getElementById('modal-root');
-  if (!modalRoot) return null;
+  const modalRoot = document.getElementById('modal-root') || document.body;
 
-  // 2. Render modal into #modal-root using React Portal
+  // 2. Render modal into #modal-root (or document.body fallback) using React Portal
   return ReactDOM.createPortal(
     <div
       onClick={onClose}
@@ -42,10 +41,10 @@ const Modal = ({ isOpen, onClose, project }) => {
         <h2 style={{ margin: '0.25rem 0 1rem' }}>{project.title}</h2>
         <p style={{ marginBottom: '1rem' }}>{project.description}</p>
         <p style={{ marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-          <strong>Tools Used:</strong> {project.tools.join(', ')}
+          <strong>Tools Used:</strong> {Array.isArray(project.tools) ? project.tools.join(', ') : project.tools}
         </p>
         <p style={{ fontSize: '0.85rem', opacity: 0.8, marginBottom: '1.5rem' }}>
-          Built during my 2nd Year at Asia Pacific College. Ready for live OJT technical interview demo.
+          Built during my 2nd Year at Asia Pacific College.
         </p>
         <button className="btn-primary" onClick={onClose}>
           Close Preview
