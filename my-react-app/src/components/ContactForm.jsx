@@ -30,7 +30,7 @@ const ContactForm = () => {
 
   const nameInputRef = useRef(null);
 
-  // 3. Unified change and submit handlers
+  // 3. Unified change and submit handlers.
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
