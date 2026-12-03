@@ -6,29 +6,29 @@ const projectsData = [
   {
     id: 1,
     title: "Mercado's BLOG",
-    category: 'HTML • CSS GRID',
-    status: 'Completed',
+    course: 'HTML • CSS GRID',
+    isCompleted: true,
     description:
       'A multi-page personal blog built with semantic HTML and CSS Grid, featuring a clean layout that adapts smoothly across mobile and desktop screens.',
-    tools: 'HTML • CSS Grid • Responsive Web Design',
+    tools: ['HTML', 'CSS Grid', 'Responsive Web Design'],
   },
   {
     id: 2,
     title: 'Daily Expense Tracker',
-    category: 'HTML • CSS • JS',
-    status: 'Completed',
+    course: 'HTML • CSS • JS',
+    isCompleted: true,
     description:
       'An interactive web app for logging daily expenses, filtering entries by category, and dynamically calculating total spending in real time.',
-    tools: 'HTML • CSS • JavaScript (DOM)',
+    tools: ['HTML', 'CSS', 'JavaScript (DOM)'],
   },
   {
     id: 3,
     title: 'APC Student Portfolio',
-    category: 'REACT • VITE • SCSS',
-    status: 'In Progress',
+    course: 'REACT • VITE • SCSS',
+    isCompleted: false,
     description:
       'A mobile-responsive personal portfolio built with React, React Router, and modular SCSS to showcase my 2nd-year IT coursework and web projects.',
-    tools: 'React • Vite • React Router • SCSS',
+    tools: ['React', 'Vite', 'React Router', 'SCSS'],
   },
 ];
 
@@ -38,7 +38,7 @@ const Projects = () => {
 
   const filteredProjects =
     filter === 'Completed'
-      ? projectsData.filter((project) => project.status === 'Completed')
+      ? projectsData.filter((project) => project.isCompleted)
       : projectsData;
 
   return (
@@ -70,8 +70,12 @@ const Projects = () => {
         {filteredProjects.map((project) => (
           <ProjectCard
             key={project.id}
-            project={project}
-            onSelect={() => setSelectedProject(project)}
+            title={project.title}
+            course={project.course}
+            tools={project.tools}
+            isCompleted={project.isCompleted}
+            description={project.description}
+            onSelect={setSelectedProject}
           />
         ))}
       </div>
