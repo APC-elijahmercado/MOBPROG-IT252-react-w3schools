@@ -41,12 +41,13 @@ const Home = () => {
             Elijah Roman F. Mercado
           </h1>
 
+          {/* 3. Short description kept identical to previous version */}
           <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
             Aspiring software &amp; mobile developer building clean, responsive React web applications
             with practical frontend architecture, reusable components, and accessible interfaces.
           </p>
 
-          {/* 3. Contact details and profile links */}
+          {/* 4. Contact details and profile links */}
           <div
             style={{
               display: 'flex',
@@ -91,7 +92,7 @@ const Home = () => {
             </span>
           </div>
 
-          {/* 4. Quick actions to Projects, Gallery, and Contact */}
+          {/* 5. Action buttons with animated View Photo Gallery and smooth Guestbook & Contact hover */}
           <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
             <Link to="/projects" className="btn-primary">
               Explore Projects
@@ -99,19 +100,7 @@ const Home = () => {
             <Link to="/gallery" className="btn-gold">
               View Photo Gallery
             </Link>
-            <Link
-              to="/contact"
-              style={{
-                display: 'inline-block',
-                padding: '0.6rem 1.2rem',
-                borderRadius: '0px',
-                border: '2px solid #003366',
-                backgroundColor: '#003366',
-                color: '#ffffff',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
+            <Link to="/contact" className="btn-contact">
               Guestbook &amp; Contact
             </Link>
           </div>

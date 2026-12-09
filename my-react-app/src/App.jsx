@@ -16,12 +16,12 @@ const PortfolioShell = () => {
 
   useEffect(() => {
     const routeTitles = {
-      '/': 'Home | Elijah Roman F. Mercado (APC)',
-      '/projects': 'Projects | Elijah Roman F. Mercado (APC)',
-      '/gallery': 'Gallery | Elijah Roman F. Mercado (APC)',
-      '/contact': 'Contact | Elijah Roman F. Mercado (APC)',
+      '/': "Elijah's Portfolio",
+      '/projects': "Projects | Elijah's Portfolio",
+      '/gallery': "Gallery | Elijah's Portfolio",
+      '/contact': "Contact | Elijah's Portfolio",
     };
-    document.title = routeTitles[location.pathname] || 'Elijah Roman F. Mercado | APC Portfolio';
+    document.title = routeTitles[location.pathname] || "Elijah's Portfolio";
   }, [location.pathname]);
 
   return (
