@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
 import LegacyBadge from '../components/LegacyBadge';
 
-// 1. Home page presenting Elijah Roman F. Mercado's profile and unified quick actions
+// 1. Home page presenting Elijah Roman F. Mercado's profile and quick actions
 const Home = () => {
   const { state } = useContext(ThemeContext);
   const navigate = useNavigate();
