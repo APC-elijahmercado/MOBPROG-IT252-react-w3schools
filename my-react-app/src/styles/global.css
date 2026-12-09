@@ -1,23 +1,24 @@
-/* 1. Global reset and base typography */
+/* 1. Clean base reset and readable typography */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-/* 2. Centered page wrapper */
+/* 2. Centered container with comfortable spacing */
 .container {
-  max-width: 1100px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 2rem 1.25rem;
 }
 
-/* 3. Mobile-first grid with desktop breakpoint */
+/* 3. Mobile-first responsive grid (1 column mobile, 2 columns at 768px+) */
 .project-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -30,7 +31,13 @@ body {
   }
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 button {
   cursor: pointer;
-  font-family: inherit;
 }

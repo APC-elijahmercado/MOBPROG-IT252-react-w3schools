@@ -1,41 +1,58 @@
-// 1. APC brand color tokens and responsive breakpoint
+// 1. APC & restrained Persona 5 Royal palette variables
 $apc-blue: #003366;
-$apc-gold: #f2a900;
 $apc-dark-blue: #002244;
+$apc-gold: #f2a900;
+$p5r-crimson: #d91c24;
+$p5r-ink: #141416;
+$p5r-surface: #f5f3ee;
 $mobile-breakpoint: 768px;
 
-// 2. Banner and button styles using Sass variables and nesting
+// 2. Subtle P5R-inspired top banner with clean contrast
 .apc-banner {
-  background-color: $apc-blue;
-  color: $apc-gold;
-  padding: 0.75rem 1rem;
+  background-color: $p5r-ink;
+  color: #ffffff;
+  padding: 0.65rem 1rem;
   text-align: center;
+  font-size: 0.85rem;
   font-weight: 600;
-  font-size: 0.9rem;
-  border-bottom: 3px solid $apc-gold;
+  letter-spacing: 0.04em;
+  border-bottom: 3px solid $p5r-crimson;
 }
 
+.apc-banner-accent {
+  color: $apc-gold;
+}
+
+// 3. Clean buttons with sharp framing and subtle hover shift
 .btn-primary {
-  background-color: $apc-blue;
+  display: inline-block;
+  background-color: $p5r-crimson;
   color: #ffffff;
-  border: none;
+  border: 2px solid $p5r-ink;
   padding: 0.6rem 1.2rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 3px 3px 0px $apc-blue;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    background-color: $apc-dark-blue;
+    background-color: $apc-blue;
+    transform: translate(-1px, -1px);
   }
 }
 
 .btn-gold {
+  display: inline-block;
   background-color: $apc-gold;
-  color: $apc-blue;
-  border: none;
+  color: $p5r-ink;
+  border: 2px solid $p5r-ink;
   padding: 0.6rem 1.2rem;
-  border-radius: 6px;
-  cursor: pointer;
   font-weight: 700;
+  text-decoration: none;
+  box-shadow: 3px 3px 0px $p5r-crimson;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+  }
 }
