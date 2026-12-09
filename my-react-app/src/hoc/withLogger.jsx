@@ -3,12 +3,12 @@ import React, { useEffect } from 'react';
 // 1. Higher-Order Component factory function
 const withLogger = (WrappedComponent, componentName) => {
   const WithLoggerComponent = (props) => {
-    // 2. Log mount/view event when component renders
+    // 2. Log component view on mount or when title changes
     useEffect(() => {
       console.log(`[Analytics] Recruiter viewed: ${componentName} (${props.title || ''})`);
     }, [props.title]);
 
-    // 3. Forward all props to wrapped component
+    // 3. Forward all props via spread operator
     return <WrappedComponent {...props} />;
   };
 

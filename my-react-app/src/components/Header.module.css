@@ -1,32 +1,35 @@
-/* 1. Scoped navigation bar layout */
+/* 1. Sticky navigation bar with P5R ink surface and subtle crimson accent */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: #1a1a1a;
-  color: white;
+  background: #141416;
+  color: #f5f3ee;
+  border-bottom: 3px solid #d91c24;
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-/* 2. Brand, navigation links, and theme button styles */
+/* 2. Brand link, navigation links, and theme toggle button */
 .brand {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #f2a900;
   text-decoration: none;
+  letter-spacing: 0.02em;
 }
 
 .navLinks {
   display: flex;
   align-items: center;
   gap: 1.25rem;
+  flex-wrap: wrap;
 }
 
 .link {
-  color: #ffffff;
+  color: #f5f3ee;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s ease;
@@ -37,14 +40,15 @@
 }
 
 .themeBtn {
-  background: #333333;
+  background: #003366;
   color: #ffffff;
-  border: 1px solid #555555;
-  padding: 0.4rem 0.8rem;
+  border: 1px solid #f2a900;
+  padding: 0.4rem 0.85rem;
   border-radius: 6px;
+  font-weight: 600;
 }
 
-/* 3. Mobile stacking rule */
+/* 3. Mobile layout stacking */
 @media (max-width: 600px) {
   .navbar {
     flex-direction: column;
