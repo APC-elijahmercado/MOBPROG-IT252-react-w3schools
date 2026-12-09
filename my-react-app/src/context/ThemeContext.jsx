@@ -3,7 +3,7 @@ import React, { createContext, useReducer } from 'react';
 // 1. Create theme context instance
 export const ThemeContext = createContext();
 
-// 2. Reducer function handling light/dark mode toggles
+// 2. Reducer function handling theme toggle actions
 const themeReducer = (state, action) => {
   switch (action.type) {
     case 'TOGGLE_THEME':
@@ -13,9 +13,9 @@ const themeReducer = (state, action) => {
   }
 };
 
-// 3. Provider component wrapping children with theme state and dispatch
+// 3. Provider component defaulting to light mode (darkMode: false)
 export const ThemeProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(themeReducer, { darkMode: true });
+  const [state, dispatch] = useReducer(themeReducer, { darkMode: false });
 
   return (
     <ThemeContext.Provider value={{ state, dispatch }}>
