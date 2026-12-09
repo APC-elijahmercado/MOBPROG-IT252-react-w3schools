@@ -7,7 +7,7 @@ import withLogger from '../hoc/withLogger';
 // 1. Wrap ProjectCard with withLogger HOC outside render
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
-// 2. Hoisted portfolio project dataset with updated Python Calculator description
+// 2. Hoisted portfolio project dataset with Python Calculator course set to Personal Project
 const initialProjects = [
   {
     id: 1,
@@ -39,7 +39,7 @@ const initialProjects = [
   {
     id: 4,
     title: 'Python Calculator',
-    course: null,
+    course: 'Personal Project',
     tools: ['Python', 'Terminal'],
     isCompleted: true,
     description:
