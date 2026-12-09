@@ -24,17 +24,18 @@ const CustomTextInput = forwardRef(({ label, id, ...props }, ref) => (
 
 CustomTextInput.displayName = 'CustomTextInput';
 
-// 2. Guestbook & Survey form covering text, textarea, select, checkbox, and radio inputs
+// 2. Guestbook & Survey form with 1-5 star rating and clean focus management
 const ContactForm = () => {
   const { state } = useContext(ThemeContext);
   const nameInputRef = useRef(null);
+  const goldTextColor = state.darkMode ? '#f2a900' : '#9a6500';
 
   const [formData, setFormData] = useState({
     name: '',
     message: '',
     role: 'Recruiter / OJT Coordinator',
     updatesOptIn: false,
-    favoriteVibe: 'P5R + APC Clean UI',
+    rating: '5',
   });
 
   // 3. Update state immutably using spread operator
@@ -46,7 +47,7 @@ const ContactForm = () => {
     }));
   };
 
-  // 4. Focus name field programmatically via useRef
+  // 4. Focus name field programmatically via useRef when clicking the label or container
   const handleFocusName = () => {
     nameInputRef.current?.focus();
   };
@@ -55,14 +56,22 @@ const ContactForm = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     alert(
-      `Thanks, ${formData.name || 'Guest'}! Role: ${formData.role} | Vibe: ${formData.favoriteVibe} | Updates: ${formData.updatesOptIn ? 'Yes' : 'No'}`
+      `Thanks, ${formData.name || 'Guest'}! Role: ${formData.role} | Rating: ${formData.rating}/5 Stars | Updates: ${formData.updatesOptIn ? 'Yes' : 'No'}`
     );
   };
 
   return (
     <section className="container" style={{ maxWidth: '680px' }}>
-      <p style={{ color: '#f2a900', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.85rem' }}>
-        Guestbook &amp; OJT Inquiry
+      <p
+        style={{
+          color: goldTextColor,
+          fontWeight: 700,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          fontSize: '0.85rem',
+        }}
+      >
+        Guestbook &amp; Inquiry
       </p>
       <h2 style={{ margin: '0.35rem 0 1.25rem' }}>Get in Touch</h2>
 
@@ -72,22 +81,24 @@ const ContactForm = () => {
           backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
           color: state.darkMode ? '#f5f3ee' : '#141416',
           border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
-          borderTop: '4px solid #d91c24',
+          borderTop: '4px solid #003366',
           borderRadius: '10px',
           padding: '1.5rem',
         }}
       >
-        {/* Text input via forwardRef */}
-        <CustomTextInput
-          ref={nameInputRef}
-          id="guest-name"
-          label="Your Name"
-          name="name"
-          placeholder="Enter your name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
+        {/* Text input via forwardRef with ref focus helper */}
+        <div onClick={handleFocusName}>
+          <CustomTextInput
+            ref={nameInputRef}
+            id="guest-name"
+            label="Your Name"
+            name="name"
+            placeholder="Enter your name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
         {/* Select dropdown */}
         <div style={{ marginBottom: '1rem' }}>
@@ -108,21 +119,43 @@ const ContactForm = () => {
           </select>
         </div>
 
-        {/* Radio buttons */}
+        {/* 1 to 5 star rating radio buttons */}
         <fieldset style={{ border: 'none', marginBottom: '1rem' }}>
-          <legend style={{ fontWeight: 600, marginBottom: '0.4rem' }}>Portfolio Style Feedback</legend>
-          {['P5R + APC Clean UI', 'Dark Mode Contrast', 'Project & Gallery Layout'].map((option) => (
-            <label key={option} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginRight: '1rem', marginBottom: '0.35rem' }}>
-              <input
-                type="radio"
-                name="favoriteVibe"
-                value={option}
-                checked={formData.favoriteVibe === option}
-                onChange={handleChange}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
+          <legend style={{ fontWeight: 600, marginBottom: '0.4rem' }}>
+            Portfolio Rating (1 to 5 Stars)
+          </legend>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            {['1', '2', '3', '4', '5'].map((starValue) => {
+              const numericStar = Number(starValue);
+              const selectedStar = Number(formData.rating);
+              const isFilled = numericStar <= selectedStar;
+
+              return (
+                <label
+                  key={starValue}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    cursor: 'pointer',
+                    fontWeight: formData.rating === starValue ? 700 : 500,
+                  }}
+                >
+                  <input
+                    type="radio"
+                    name="rating"
+                    value={starValue}
+                    checked={formData.rating === starValue}
+                    onChange={handleChange}
+                  />
+                  <span style={{ color: isFilled ? goldTextColor : 'inherit', fontSize: '1.05rem' }}>
+                    {isFilled ? '★' : '☆'}
+                  </span>
+                  <span>{starValue}</span>
+                </label>
+              );
+            })}
+          </div>
         </fieldset>
 
         {/* Textarea */}
@@ -134,7 +167,7 @@ const ContactForm = () => {
             id="guest-message"
             name="message"
             rows="4"
-            placeholder="Write a note, feedback, or internship inquiry..."
+            placeholder="Write a note, feedback, or message..."
             value={formData.message}
             onChange={handleChange}
             style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px' }}
@@ -152,13 +185,10 @@ const ContactForm = () => {
           <span>Send me future portfolio updates</span>
         </label>
 
-        {/* Submit & Ref focus actions */}
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <button type="submit" className="btn-primary">Submit Guestbook</button>
-          <button type="button" className="btn-gold" onClick={handleFocusName}>
-            Focus Name Input
-          </button>
-        </div>
+        {/* Submit button matching unified style */}
+        <button type="submit" className="btn-unified">
+          Submit Guestbook
+        </button>
       </form>
     </section>
   );
