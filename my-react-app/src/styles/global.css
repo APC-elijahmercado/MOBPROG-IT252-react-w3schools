@@ -34,7 +34,7 @@ body {
   }
 }
 
-/* 5. Unified blue action button style: same color, no outside accent offset, shared transition */
+/* 5. Unified blue action button style matching Home buttons with no outside offset */
 .btn-unified {
   display: inline-block;
   padding: 0.65rem 1.25rem;

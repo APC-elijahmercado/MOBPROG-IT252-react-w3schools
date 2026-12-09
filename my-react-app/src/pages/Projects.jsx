@@ -93,25 +93,28 @@ const Projects = () => {
         Filter by completion status and click any card to inspect details in a portal modal.
       </p>
 
-      {/* 5. Filter buttons with useTransition pending feedback */}
-      <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'center' }}>
+      {/* 5. Filter buttons matching the Home buttons */}
+      <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'center' }}>
         <button
           type="button"
-          className={filterMode === 'all' ? 'btn-primary' : 'btn-gold'}
+          className="btn-unified"
+          style={{ opacity: filterMode === 'all' ? 1 : 0.72 }}
           onClick={() => handleFilterChange('all')}
         >
           All ({initialProjects.length})
         </button>
         <button
           type="button"
-          className={filterMode === 'completed' ? 'btn-primary' : 'btn-gold'}
+          className="btn-unified"
+          style={{ opacity: filterMode === 'completed' ? 1 : 0.72 }}
           onClick={() => handleFilterChange('completed')}
         >
           Completed
         </button>
         <button
           type="button"
-          className={filterMode === 'ongoing' ? 'btn-primary' : 'btn-gold'}
+          className="btn-unified"
+          style={{ opacity: filterMode === 'ongoing' ? 1 : 0.72 }}
           onClick={() => handleFilterChange('ongoing')}
         >
           Ongoing

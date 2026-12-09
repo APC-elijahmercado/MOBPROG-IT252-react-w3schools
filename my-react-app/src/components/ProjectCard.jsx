@@ -5,7 +5,7 @@ import { ThemeContext } from '../context/ThemeContext';
 const ProjectCard = ({ title, course, tools = [], isCompleted, description, onSelect }) => {
   const { state } = useContext(ThemeContext);
 
-  // 2. Theme-aware CSS-in-JS inline style object with P5R ink/cream contrast
+  // 2. Theme-aware CSS-in-JS inline style object
   const cardStyle = {
     border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
     borderLeft: isCompleted ? '5px solid #003366' : '5px solid #d91c24',
@@ -30,17 +30,19 @@ const ProjectCard = ({ title, course, tools = [], isCompleted, description, onSe
   if (isCompleted) {
     statusBadge = <span style={{ color: '#2e7d32', fontWeight: 'bold' }}>✓ Completed</span>;
   } else {
-    statusBadge = <span style={{ color: '#d91c24', fontWeight: 'bold' }}>⏳ Ongoing APC Project</span>;
+    statusBadge = <span style={{ color: '#d91c24', fontWeight: 'bold' }}>⏳ Ongoing Project</span>;
   }
 
-  // 4. Card body and modal detail trigger
+  // 4. Card body and unified button action
   return (
     <div style={cardStyle}>
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: '#f2a900', background: '#003366', padding: '2px 8px', borderRadius: '4px' }}>
-            {course}
-          </span>
+          {course && (
+            <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: '#f2a900', background: '#003366', padding: '2px 8px', borderRadius: '4px' }}>
+              {course}
+            </span>
+          )}
           <small>{statusBadge}</small>
         </div>
 
@@ -53,7 +55,7 @@ const ProjectCard = ({ title, course, tools = [], isCompleted, description, onSe
 
       <button
         type="button"
-        className="btn-primary"
+        className="btn-unified"
         onClick={() => onSelect({ title, course, tools, description })}
       >
         View Details
