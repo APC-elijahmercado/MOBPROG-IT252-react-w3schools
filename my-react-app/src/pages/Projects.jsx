@@ -7,7 +7,7 @@ import withLogger from '../hoc/withLogger';
 // 1. Wrap ProjectCard with withLogger HOC outside render
 const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
 
-// 2. Hoisted portfolio project dataset
+// 2. Hoisted portfolio project dataset with updated Python Calculator description
 const initialProjects = [
   {
     id: 1,
@@ -38,12 +38,12 @@ const initialProjects = [
   },
   {
     id: 4,
-    title: 'Campus Event & Schedule Notes',
-    course: 'BSIT LAB',
-    tools: ['React', 'CSS Modules', 'ES6+'],
+    title: 'Python Calculator',
+    course: null,
+    tools: ['Python', 'Terminal'],
     isCompleted: true,
     description:
-      'Lightweight component study focused on clean state updates, array rendering with .map(), and mobile-first layouts.',
+      'Command-line Python calculator built independently to handle basic arithmetic operations and practice clean terminal input/output logic.',
   },
 ];
 
@@ -77,7 +77,15 @@ const Projects = () => {
 
   return (
     <section className="container">
-      <p style={{ color: '#f2a900', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.85rem' }}>
+      <p
+        style={{
+          color: state.darkMode ? '#f2a900' : '#9a6500',
+          fontWeight: 700,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          fontSize: '0.85rem',
+        }}
+      >
         Academic &amp; Personal Work
       </p>
       <h2 style={{ margin: '0.35rem 0 0.75rem' }}>Featured Projects</h2>
