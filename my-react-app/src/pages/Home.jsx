@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
-import LegacyBadge from '../components/LegacyBadge';
 
 // 1. Determine animal match based on reaction ping in milliseconds
 const getAnimalByPing = (ms) => {
@@ -100,165 +99,159 @@ const Home = () => {
   }
 
   return (
-    <div>
-      {/* 10. Campus status banner */}
-      <LegacyBadge />
-
-      <section className="container">
-        <div
+    <section className="container">
+      <div
+        style={{
+          backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
+          color: state.darkMode ? '#f5f3ee' : '#141416',
+          border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
+          borderLeft: '6px solid #003366',
+          borderRadius: '10px',
+          padding: '2rem',
+          boxShadow: state.darkMode ? '0 6px 18px rgba(0, 0, 0, 0.35)' : '5px 5px 0px #141416',
+          marginBottom: '1.75rem',
+        }}
+      >
+        <p
           style={{
-            backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
-            color: state.darkMode ? '#f5f3ee' : '#141416',
-            border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
-            borderLeft: '6px solid #003366',
-            borderRadius: '10px',
-            padding: '2rem',
-            boxShadow: state.darkMode ? '0 6px 18px rgba(0, 0, 0, 0.35)' : '5px 5px 0px #141416',
-            marginBottom: '1.75rem',
+            color: goldTextColor,
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            fontSize: '0.85rem',
+            marginBottom: '0.4rem',
           }}
         >
-          <p
-            style={{
-              color: goldTextColor,
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              fontSize: '0.85rem',
-              marginBottom: '0.4rem',
-            }}
-          >
-            MOBPROG-IT252 • 2nd Year BSIT • Asia Pacific College
-          </p>
+          MOBPROG-IT252 • 2nd Year BSIT • Asia Pacific College
+        </p>
 
-          <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', marginBottom: '0.75rem' }}>
-            Elijah Roman F. Mercado
-          </h1>
+        <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', marginBottom: '0.75rem' }}>
+          Elijah Roman F. Mercado
+        </h1>
 
-          {/* 11. Short description */}
-          <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
-            Aspiring software &amp; mobile developer building clean, responsive React web applications
-            with practical frontend architecture, reusable components, and accessible interfaces.
-          </p>
+        {/* 10. Simple short description focused on fullstack learning and Python */}
+        <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
+          Aspiring fullstack developer learning web development with React and working with Python.
+        </p>
 
-          {/* 12. Contact details and profile links */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '0.75rem 1.5rem',
-              fontSize: '0.92rem',
-              marginBottom: '1.5rem',
-              paddingTop: '0.75rem',
-              borderTop: state.darkMode ? '1px solid #2e2e34' : '1px solid #e2dfd7',
-            }}
-          >
-            <span>
-              <strong>Email:</strong>{' '}
-              <a href="mailto:efmercado@student.apc.edu.ph" style={{ color: goldTextColor }}>
-                efmercado@student.apc.edu.ph
-              </a>
-            </span>
-            <span>
-              <strong>Phone:</strong> 09932019341
-            </span>
-            <span>
-              <strong>GitHub:</strong>{' '}
-              <a
-                href="https://github.com/APC-elijahmercado/MOBPROG-IT252-react-w3schools"
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: goldTextColor }}
-              >
-                APC-elijahmercado
-              </a>
-            </span>
-            <span>
-              <strong>LinkedIn:</strong>{' '}
-              <a
-                href="https://www.linkedin.com/in/elijah-roman-mercado-33b050223/"
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: goldTextColor }}
-              >
-                Elijah Roman Mercado
-              </a>
-            </span>
-          </div>
-
-          {/* 13. Three blue buttons sharing identical color, clean edges, and identical handler */}
-          <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <button type="button" className="btn-unified" onClick={handleSharedAction}>
-              Explore Projects
-            </button>
-            <button type="button" className="btn-unified" onClick={handleSharedAction}>
-              View Photo Gallery
-            </button>
-            <button type="button" className="btn-unified" onClick={handleSharedAction}>
-              Guestbook &amp; Contact
-            </button>
-          </div>
+        {/* 11. Contact details and profile links */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.75rem 1.5rem',
+            fontSize: '0.92rem',
+            marginBottom: '1.5rem',
+            paddingTop: '0.75rem',
+            borderTop: state.darkMode ? '1px solid #2e2e34' : '1px solid #e2dfd7',
+          }}
+        >
+          <span>
+            <strong>Email:</strong>{' '}
+            <a href="mailto:efmercado@student.apc.edu.ph" style={{ color: goldTextColor }}>
+              efmercado@student.apc.edu.ph
+            </a>
+          </span>
+          <span>
+            <strong>Phone:</strong> 09932019341
+          </span>
+          <span>
+            <strong>GitHub:</strong>{' '}
+            <a
+              href="https://github.com/APC-elijahmercado/MOBPROG-IT252-react-w3schools"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: goldTextColor }}
+            >
+              APC-elijahmercado
+            </a>
+          </span>
+          <span>
+            <strong>LinkedIn:</strong>{' '}
+            <a
+              href="https://www.linkedin.com/in/elijah-roman-mercado-33b050223/"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: goldTextColor }}
+            >
+              Elijah Roman Mercado
+            </a>
+          </span>
         </div>
 
-        {/* 14. Centered ping reaction speed test with speed-based animal result */}
-        <div
-          style={{
-            backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
-            color: state.darkMode ? '#f5f3ee' : '#141416',
-            border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
-            borderRadius: '10px',
-            padding: '1.5rem',
-            maxWidth: '520px',
-            margin: '0 auto',
-            textAlign: 'center',
-          }}
-        >
-          <p
-            style={{
-              color: goldTextColor,
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-              fontSize: '0.8rem',
-              marginBottom: '0.25rem',
-            }}
-          >
-            Reflex Speed Check
-          </p>
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Reaction Time (ms)</h2>
-
-          <button
-            type="button"
-            onClick={handlePadClick}
-            style={{
-              width: '100%',
-              padding: '1.5rem 1rem',
-              marginTop: '0.5rem',
-              marginBottom: '1rem',
-              backgroundColor: padBg,
-              color: '#ffffff',
-              border: '2px solid #141416',
-              fontSize: '1.05rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            {padLabel}
+        {/* 12. Three blue buttons sharing identical color, clean edges, and identical handler */}
+        <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
+          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+            Explore Projects
           </button>
-
-          {animalMatch && pingMs !== null && (
-            <div style={{ fontSize: '0.95rem', lineHeight: 1.5 }}>
-              <p>
-                <strong>Your Ping:</strong> {pingMs} ms
-                {bestPingMs !== null ? ` (Best: ${bestPingMs} ms)` : ''}
-              </p>
-              <p>
-                <strong>Your Speed Animal:</strong> {animalMatch.name} — {animalMatch.note}
-              </p>
-            </div>
-          )}
+          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+            View Photo Gallery
+          </button>
+          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+            Guestbook &amp; Contact
+          </button>
         </div>
-      </section>
-    </div>
+      </div>
+
+      {/* 13. Centered ping reaction speed test with speed-based animal result */}
+      <div
+        style={{
+          backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
+          color: state.darkMode ? '#f5f3ee' : '#141416',
+          border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
+          borderRadius: '10px',
+          padding: '1.5rem',
+          maxWidth: '520px',
+          margin: '0 auto',
+          textAlign: 'center',
+        }}
+      >
+        <p
+          style={{
+            color: goldTextColor,
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            fontSize: '0.8rem',
+            marginBottom: '0.25rem',
+          }}
+        >
+          Reflex Speed Check
+        </p>
+        <h2 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Reaction Time (ms)</h2>
+
+        <button
+          type="button"
+          onClick={handlePadClick}
+          style={{
+            width: '100%',
+            padding: '1.5rem 1rem',
+            marginTop: '0.5rem',
+            marginBottom: '1rem',
+            backgroundColor: padBg,
+            color: '#ffffff',
+            border: '2px solid #141416',
+            fontSize: '1.05rem',
+            fontWeight: 700,
+            cursor: 'pointer',
+          }}
+        >
+          {padLabel}
+        </button>
+
+        {animalMatch && pingMs !== null && (
+          <div style={{ fontSize: '0.95rem', lineHeight: 1.5 }}>
+            <p>
+              <strong>Your Ping:</strong> {pingMs} ms
+              {bestPingMs !== null ? ` (Best: ${bestPingMs} ms)` : ''}
+            </p>
+            <p>
+              <strong>Your Speed Animal:</strong> {animalMatch.name} — {animalMatch.note}
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 };
 
