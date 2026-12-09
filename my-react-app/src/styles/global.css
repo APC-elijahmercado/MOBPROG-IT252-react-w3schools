@@ -1,0 +1,74 @@
+/* 1. Reset box model and spacing cleanly */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Base body layout and mobile-safe horizontal overflow */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* 3. Centered page container */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* 4. Mobile-first responsive grid (1 column on mobile, 2 columns on 768px+) */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 5. Unified blue action button style matching Home buttons with no outside offset */
+.btn-unified {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  background-color: #003366;
+  color: #ffffff;
+  border: 2px solid #003366;
+  border-radius: 0px;
+  box-shadow: none;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-unified:hover,
+.btn-unified:focus-visible {
+  background-color: #003366;
+  border-color: #003366;
+  box-shadow: none;
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* 6. Campus banner styling */
+.apc-banner {
+  background-color: #003366;
+  color: #ffffff;
+  padding: 0.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #f2a900;
+}
+
+.apc-banner-accent {
+  color: #f2a900;
+  font-weight: 700;
+}
