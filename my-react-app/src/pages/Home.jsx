@@ -8,14 +8,17 @@ const Home = () => {
   const { state } = useContext(ThemeContext);
   const navigate = useNavigate();
 
-  // 2. Shared button action for all three hero buttons
+  // 2. High-contrast gold/amber tone depending on active theme
+  const goldTextColor = state.darkMode ? '#f2a900' : '#9a6500';
+
+  // 3. Shared button action for all three hero buttons
   const handleSharedAction = () => {
     navigate('/projects');
   };
 
   return (
     <div>
-      {/* 3. Campus status banner */}
+      {/* 4. Campus status banner */}
       <LegacyBadge />
 
       <section className="container">
@@ -32,7 +35,7 @@ const Home = () => {
         >
           <p
             style={{
-              color: '#f2a900',
+              color: goldTextColor,
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
@@ -47,13 +50,13 @@ const Home = () => {
             Elijah Roman F. Mercado
           </h1>
 
-          {/* 4. Short description kept identical to previous version */}
+          {/* 5. Short description kept identical to previous version */}
           <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
             Aspiring software &amp; mobile developer building clean, responsive React web applications
             with practical frontend architecture, reusable components, and accessible interfaces.
           </p>
 
-          {/* 5. Contact details and profile links */}
+          {/* 6. Contact details and profile links */}
           <div
             style={{
               display: 'flex',
@@ -67,7 +70,7 @@ const Home = () => {
           >
             <span>
               <strong>Email:</strong>{' '}
-              <a href="mailto:efmercado@student.apc.edu.ph" style={{ color: '#f2a900' }}>
+              <a href="mailto:efmercado@student.apc.edu.ph" style={{ color: goldTextColor }}>
                 efmercado@student.apc.edu.ph
               </a>
             </span>
@@ -80,7 +83,7 @@ const Home = () => {
                 href="https://github.com/APC-elijahmercado/MOBPROG-IT252-react-w3schools"
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: '#f2a900' }}
+                style={{ color: goldTextColor }}
               >
                 APC-elijahmercado
               </a>
@@ -91,14 +94,14 @@ const Home = () => {
                 href="https://www.linkedin.com/in/elijah-roman-mercado-33b050223/"
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: '#f2a900' }}
+                style={{ color: goldTextColor }}
               >
                 Elijah Roman Mercado
               </a>
             </span>
           </div>
 
-          {/* 6. Three buttons sharing identical color, clean edges, and identical handler */}
+          {/* 7. Three blue buttons sharing identical color, clean edges, and identical handler */}
           <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
             <button type="button" className="btn-unified" onClick={handleSharedAction}>
               Explore Projects

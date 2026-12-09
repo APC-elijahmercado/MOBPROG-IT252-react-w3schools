@@ -34,13 +34,13 @@ body {
   }
 }
 
-/* 5. Unified action button style: same color, no outside accent offset, shared transition */
+/* 5. Unified blue action button style: same color, no outside accent offset, shared transition */
 .btn-unified {
   display: inline-block;
   padding: 0.65rem 1.25rem;
-  background-color: #d91c24;
+  background-color: #003366;
   color: #ffffff;
-  border: 2px solid #d91c24;
+  border: 2px solid #003366;
   border-radius: 0px;
   box-shadow: none;
   font-weight: 700;
@@ -51,10 +51,10 @@ body {
 
 .btn-unified:hover,
 .btn-unified:focus-visible {
-  background-color: #d91c24;
-  border-color: #d91c24;
+  background-color: #003366;
+  border-color: #003366;
   box-shadow: none;
-  opacity: 0.92;
+  opacity: 0.9;
   transform: translateY(-2px);
 }
 
