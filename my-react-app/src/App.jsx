@@ -1,62 +1,69 @@
-import React, { useEffect, useContext, Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider, ThemeContext } from './context/ThemeContext';
-import LegacyBadge from './components/LegacyBadge';
+import React, { Suspense, lazy, useContext, useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ThemeContext, ThemeProvider } from './context/ThemeContext';
 import Header from './components/Header';
 import Home from './pages/Home';
-import Projects from './pages/Projects';
-import './styles/global.css';
-import './styles/variables.scss';
 
-// 1. Lazy-loaded contact form for route code-splitting
+// 1. Code-split secondary routes with React.lazy
+const Projects = lazy(() => import('./pages/Projects'));
+const Gallery = lazy(() => import('./components/Gallery'));
 const ContactForm = lazy(() => import('./components/ContactForm'));
 
-const PortfolioContent = () => {
+// 2. Shell component syncing document title and theme surface with route & context
+const PortfolioShell = () => {
   const { state } = useContext(ThemeContext);
+  const location = useLocation();
 
-  // 2. Sync browser tab title with current theme mode
   useEffect(() => {
-    document.title = state.darkMode ? 'APC Portfolio (Dark Mode)' : 'APC Portfolio (Light Mode)';
-  }, [state.darkMode]);
+    const routeTitles = {
+      '/': 'Home | Elijah Roman F. Mercado (APC)',
+      '/projects': 'Projects | Elijah Roman F. Mercado (APC)',
+      '/gallery': 'Gallery | Elijah Roman F. Mercado (APC)',
+      '/contact': 'Contact | Elijah Roman F. Mercado (APC)',
+    };
+    document.title = routeTitles[location.pathname] || 'Elijah Roman F. Mercado | APC Portfolio';
+  }, [location.pathname]);
 
-  // 3. Layout shell with banner, header, and routed pages
   return (
     <div
       style={{
-        backgroundColor: state.darkMode ? '#121212' : '#f4f6f9',
-        color: state.darkMode ? '#f5f5f5' : '#121212',
         minHeight: '100vh',
-        transition: 'background-color 0.25s ease, color 0.25s ease',
+        backgroundColor: state.darkMode ? '#111113' : '#f5f3ee',
+        color: state.darkMode ? '#f5f3ee' : '#141416',
+        transition: 'background-color 0.2s ease, color 0.2s ease',
       }}
     >
-      <LegacyBadge />
       <Header />
 
-      <main className="container">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route
-            path="/contact"
-            element={
-              <Suspense fallback={<div style={{ textAlign: 'center', padding: '2rem' }}>Loading Contact Form...</div>}>
-                <ContactForm />
-              </Suspense>
-            }
-          />
-        </Routes>
+      <main>
+        <Suspense
+          fallback={
+            <div className="container">
+              <p>Loading section...</p>
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/contact" element={<ContactForm />} />
+          </Routes>
+        </Suspense>
       </main>
     </div>
   );
 };
 
-// 4. Root provider and router setup
-export default function App() {
+// 3. Top-level App wrapping router and ThemeProvider
+const App = () => {
   return (
     <ThemeProvider>
-      <Router>
-        <PortfolioContent />
-      </Router>
+      <BrowserRouter>
+        <PortfolioShell />
+      </BrowserRouter>
     </ThemeProvider>
   );
-}
+};
+
+export default App;

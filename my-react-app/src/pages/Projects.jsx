@@ -1,89 +1,146 @@
-import React, { useState } from 'react';
+import React, { useCallback, useContext, useMemo, useState, useTransition } from 'react';
+import { ThemeContext } from '../context/ThemeContext';
 import ProjectCard from '../components/ProjectCard';
 import Modal from '../components/Modal';
+import withLogger from '../hoc/withLogger';
 
-const projectsData = [
+// 1. Wrap ProjectCard with withLogger HOC outside render
+const LoggedProjectCard = withLogger(ProjectCard, 'ProjectCard');
+
+// 2. Hoisted portfolio project dataset
+const initialProjects = [
   {
     id: 1,
     title: "Mercado's BLOG",
-    course: 'HTML • CSS GRID',
+    course: 'WEBPROG',
+    tools: ['HTML5', 'CSS3', 'JavaScript'],
     isCompleted: true,
     description:
-      'A multi-page personal blog built with semantic HTML and CSS Grid, featuring a clean layout that adapts smoothly across mobile and desktop screens.',
-    tools: ['HTML', 'CSS Grid', 'Responsive Web Design'],
+      'Responsive blog layout and article showcase built with semantic HTML, modular CSS, and interactive client-side behavior.',
   },
   {
     id: 2,
     title: 'Daily Expense Tracker',
-    course: 'HTML • CSS • JS',
+    course: 'MOBPROG',
+    tools: ['JavaScript', 'React', 'LocalStorage'],
     isCompleted: true,
     description:
-      'An interactive web app for logging daily expenses, filtering entries by category, and dynamically calculating total spending in real time.',
-    tools: ['HTML', 'CSS', 'JavaScript (DOM)'],
+      'Personal finance tracker for logging daily expenses, viewing category totals, and managing budget entries smoothly.',
   },
   {
     id: 3,
-    title: 'APC Student Portfolio',
-    course: 'REACT • VITE • SCSS',
+    title: 'APC Student Portfolio (P5R Edition)',
+    course: 'MOBPROG-IT252',
+    tools: ['React', 'Vite', 'React Router', 'SCSS'],
     isCompleted: false,
     description:
-      'A mobile-responsive personal portfolio built with React, React Router, and modular SCSS to showcase my 2nd-year IT coursework and web projects.',
-    tools: ['React', 'Vite', 'React Router', 'SCSS'],
+      'Responsive React portfolio on branch Mercado_customize_my_website featuring Context/useReducer theming, portal modals, photo gallery, and guestbook form.',
+  },
+  {
+    id: 4,
+    title: 'Campus Event & Schedule Notes',
+    course: 'BSIT LAB',
+    tools: ['React', 'CSS Modules', 'ES6+'],
+    isCompleted: true,
+    description:
+      'Lightweight component study focused on clean state updates, array rendering with .map(), and mobile-first layouts.',
   },
 ];
 
 const Projects = () => {
-  const [filter, setFilter] = useState('All');
+  const { state } = useContext(ThemeContext);
+  const [filterMode, setFilterMode] = useState('all'); // 'all' | 'completed' | 'ongoing'
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isPending, startTransition] = useTransition();
 
-  const filteredProjects =
-    filter === 'Completed'
-      ? projectsData.filter((project) => project.isCompleted)
-      : projectsData;
+  // 3. Memoized filtered project list
+  const filteredProjects = useMemo(() => {
+    if (filterMode === 'completed') {
+      return initialProjects.filter((item) => item.isCompleted);
+    }
+    if (filterMode === 'ongoing') {
+      return initialProjects.filter((item) => !item.isCompleted);
+    }
+    return initialProjects;
+  }, [filterMode]);
+
+  // 4. Memoized handlers for filter switching and modal selection
+  const handleFilterChange = useCallback((nextFilter) => {
+    startTransition(() => {
+      setFilterMode(nextFilter);
+    });
+  }, []);
+
+  const handleSelectProject = useCallback((project) => {
+    setSelectedProject(project);
+  }, []);
 
   return (
-    <section style={{ padding: '2rem 0' }}>
-      <h2>2nd-Year Personal &amp; Academic Projects</h2>
+    <section className="container">
+      <p style={{ color: '#f2a900', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.85rem' }}>
+        Academic &amp; Personal Work
+      </p>
+      <h2 style={{ margin: '0.35rem 0 0.75rem' }}>Featured Projects</h2>
+      <p style={{ marginBottom: '1.25rem', opacity: 0.88 }}>
+        Filter by completion status and click any card to inspect details in a portal modal.
+      </p>
 
-      <div style={{ display: 'flex', gap: '0.75rem', margin: '1.25rem 0 2rem', flexWrap: 'wrap' }}>
+      {/* 5. Filter buttons with useTransition pending feedback */}
+      <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '1.5rem', alignItems: 'center' }}>
         <button
-          className={filter === 'All' ? 'btn-gold' : 'btn-primary'}
-          onClick={() => setFilter('All')}
+          type="button"
+          className={filterMode === 'all' ? 'btn-primary' : 'btn-gold'}
+          onClick={() => handleFilterChange('all')}
         >
-          All Projects ({projectsData.length})
+          All ({initialProjects.length})
         </button>
         <button
-          className={filter === 'Completed' ? 'btn-gold' : 'btn-primary'}
-          onClick={() => setFilter('Completed')}
+          type="button"
+          className={filterMode === 'completed' ? 'btn-primary' : 'btn-gold'}
+          onClick={() => handleFilterChange('completed')}
         >
-          Completed Only
+          Completed
         </button>
+        <button
+          type="button"
+          className={filterMode === 'ongoing' ? 'btn-primary' : 'btn-gold'}
+          onClick={() => handleFilterChange('ongoing')}
+        >
+          Ongoing
+        </button>
+        {isPending && (
+          <span
+            style={{
+              fontSize: '0.85rem',
+              color: state.darkMode ? '#f2a900' : '#003366',
+              fontWeight: 600,
+            }}
+          >
+            Updating list...
+          </span>
+        )}
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '1.5rem',
-        }}
-      >
+      {/* 6. Responsive 2-column grid rendered via .map() */}
+      <div className="project-grid">
         {filteredProjects.map((project) => (
-          <ProjectCard
+          <LoggedProjectCard
             key={project.id}
             title={project.title}
             course={project.course}
             tools={project.tools}
             isCompleted={project.isCompleted}
             description={project.description}
-            onSelect={setSelectedProject}
+            onSelect={handleSelectProject}
           />
         ))}
       </div>
 
+      {/* 7. Modal detail preview */}
       <Modal
         isOpen={Boolean(selectedProject)}
-        project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        project={selectedProject}
       />
     </section>
   );

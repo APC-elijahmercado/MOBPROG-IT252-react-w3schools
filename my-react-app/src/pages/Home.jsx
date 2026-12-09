@@ -1,30 +1,123 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { ThemeContext } from '../context/ThemeContext';
+import LegacyBadge from '../components/LegacyBadge';
 
-// 1. Landing section introducing APC student profile
+// 1. Home page presenting Elijah Roman F. Mercado's profile and quick navigation
 const Home = () => {
-  return (
-    <section style={{ padding: '2rem 0' }}>
-      <p style={{ color: '#f2a900', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px' }}>
-        School of Computing and Information Technologies
-      </p>
-      <h1 style={{ fontSize: '2.5rem', margin: '0.5rem 0 1rem' }}>
-        Hi, I&apos;m Elijah Roman F. Mercado | Code &amp; Systems Builder
-      </h1>
-      <p style={{ maxWidth: '650px', fontSize: '1.1rem', marginBottom: '2rem', opacity: 0.9 }}>
-        2nd Year BSIT student at Asia Pacific College (Makati City). Focused on building practical Python utilities and clean, mobile-responsive web applications.
-      </p>
+  const { state } = useContext(ThemeContext);
 
-      {/* 2. Primary call-to-action navigation buttons */}
-      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        <Link to="/projects">
-          <button className="btn-primary">Explore My Projects</button>
-        </Link>
-        <Link to="/contact">
-          <button className="btn-gold">Send a Message</button>
-        </Link>
-      </div>
-    </section>
+  return (
+    <div>
+      {/* 2. Campus status banner */}
+      <LegacyBadge />
+
+      <section className="container">
+        <div
+          style={{
+            backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
+            color: state.darkMode ? '#f5f3ee' : '#141416',
+            border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
+            borderLeft: '6px solid #d91c24',
+            borderRadius: '10px',
+            padding: '2rem',
+            boxShadow: state.darkMode ? '0 6px 18px rgba(0, 0, 0, 0.35)' : '5px 5px 0px #141416',
+          }}
+        >
+          <p
+            style={{
+              color: '#f2a900',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              fontSize: '0.85rem',
+              marginBottom: '0.4rem',
+            }}
+          >
+            MOBPROG-IT252 • 2nd Year BSIT • Asia Pacific College
+          </p>
+
+          <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', marginBottom: '0.75rem' }}>
+            Elijah Roman F. Mercado
+          </h1>
+
+          <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
+            Aspiring software &amp; mobile developer building clean, responsive React web applications
+            with practical frontend architecture, reusable components, and accessible interfaces.
+          </p>
+
+          {/* 3. Contact details and profile links */}
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.75rem 1.5rem',
+              fontSize: '0.92rem',
+              marginBottom: '1.5rem',
+              paddingTop: '0.75rem',
+              borderTop: state.darkMode ? '1px solid #2e2e34' : '1px solid #e2dfd7',
+            }}
+          >
+            <span>
+              <strong>Email:</strong>{' '}
+              <a href="mailto:efmercado@student.apc.edu.ph" style={{ color: '#f2a900' }}>
+                efmercado@student.apc.edu.ph
+              </a>
+            </span>
+            <span>
+              <strong>Phone:</strong> 09932019341
+            </span>
+            <span>
+              <strong>GitHub:</strong>{' '}
+              <a
+                href="https://github.com/APC-elijahmercado/MOBPROG-IT252-react-w3schools"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: '#f2a900' }}
+              >
+                APC-elijahmercado
+              </a>
+            </span>
+            <span>
+              <strong>LinkedIn:</strong>{' '}
+              <a
+                href="https://www.linkedin.com/in/elijah-roman-mercado-33b050223/"
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: '#f2a900' }}
+              >
+                Elijah Roman Mercado
+              </a>
+            </span>
+          </div>
+
+          {/* 4. Quick actions to Projects, Gallery, and Contact */}
+          <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
+            <Link to="/projects" className="btn-primary">
+              Explore Projects
+            </Link>
+            <Link to="/gallery" className="btn-gold">
+              View Photo Gallery
+            </Link>
+            <Link
+              to="/contact"
+              style={{
+                display: 'inline-block',
+                padding: '0.6rem 1.2rem',
+                borderRadius: '0px',
+                border: '2px solid #003366',
+                backgroundColor: '#003366',
+                color: '#ffffff',
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              Guestbook &amp; Contact
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 
