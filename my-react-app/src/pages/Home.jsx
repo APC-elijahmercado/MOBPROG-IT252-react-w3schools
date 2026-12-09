@@ -1,15 +1,21 @@
 import React, { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ThemeContext } from '../context/ThemeContext';
 import LegacyBadge from '../components/LegacyBadge';
 
-// 1. Home page presenting Elijah Roman F. Mercado's profile and quick navigation
+// 1. Home page presenting Elijah Roman F. Mercado's profile and unified quick actions
 const Home = () => {
   const { state } = useContext(ThemeContext);
+  const navigate = useNavigate();
+
+  // 2. Shared button action for all three hero buttons
+  const handleSharedAction = () => {
+    navigate('/projects');
+  };
 
   return (
     <div>
-      {/* 2. Campus status banner */}
+      {/* 3. Campus status banner */}
       <LegacyBadge />
 
       <section className="container">
@@ -41,13 +47,13 @@ const Home = () => {
             Elijah Roman F. Mercado
           </h1>
 
-          {/* 3. Short description kept identical to previous version */}
+          {/* 4. Short description kept identical to previous version */}
           <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
             Aspiring software &amp; mobile developer building clean, responsive React web applications
             with practical frontend architecture, reusable components, and accessible interfaces.
           </p>
 
-          {/* 4. Contact details and profile links */}
+          {/* 5. Contact details and profile links */}
           <div
             style={{
               display: 'flex',
@@ -92,17 +98,17 @@ const Home = () => {
             </span>
           </div>
 
-          {/* 5. Action buttons with animated View Photo Gallery and smooth Guestbook & Contact hover */}
+          {/* 6. Three buttons sharing identical color, clean edges, and identical handler */}
           <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-            <Link to="/projects" className="btn-primary">
+            <button type="button" className="btn-unified" onClick={handleSharedAction}>
               Explore Projects
-            </Link>
-            <Link to="/gallery" className="btn-gold">
+            </button>
+            <button type="button" className="btn-unified" onClick={handleSharedAction}>
               View Photo Gallery
-            </Link>
-            <Link to="/contact" className="btn-contact">
+            </button>
+            <button type="button" className="btn-unified" onClick={handleSharedAction}>
               Guestbook &amp; Contact
-            </Link>
+            </button>
           </div>
         </div>
       </section>

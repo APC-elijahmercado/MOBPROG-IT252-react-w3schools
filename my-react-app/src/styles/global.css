@@ -34,63 +34,28 @@ body {
   }
 }
 
-/* 5. Shared action buttons with P5R + APC accents */
-.btn-primary {
+/* 5. Unified action button style: same color, no outside accent offset, shared transition */
+.btn-unified {
   display: inline-block;
   padding: 0.65rem 1.25rem;
   background-color: #d91c24;
   color: #ffffff;
   border: 2px solid #d91c24;
+  border-radius: 0px;
+  box-shadow: none;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.btn-primary:hover {
+.btn-unified:hover,
+.btn-unified:focus-visible {
+  background-color: #d91c24;
+  border-color: #d91c24;
+  box-shadow: none;
+  opacity: 0.92;
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(217, 28, 36, 0.35);
-}
-
-/* Gold button: keeps background color on hover while animating */
-.btn-gold {
-  display: inline-block;
-  padding: 0.65rem 1.25rem;
-  background-color: #f2a900;
-  color: #141416;
-  border: 2px solid #141416;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.btn-gold:hover,
-.btn-gold:focus-visible {
-  background-color: #f2a900;
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 16px rgba(242, 169, 0, 0.35);
-}
-
-/* Guestbook & Contact button: smooth hover transition and lift */
-.btn-contact {
-  display: inline-block;
-  padding: 0.65rem 1.25rem;
-  border: 2px solid #003366;
-  background-color: #003366;
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
-}
-
-.btn-contact:hover,
-.btn-contact:focus-visible {
-  background-color: #004488;
-  border-color: #f2a900;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 51, 102, 0.45);
 }
 
 /* 6. Campus banner styling */
