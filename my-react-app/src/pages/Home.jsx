@@ -12,7 +12,7 @@ const getAnimalByPing = (ms) => {
   return { name: 'Giant Tortoise', note: 'Slow and steady ping!' };
 };
 
-// 2. Home page presenting Elijah Roman F. Mercado's profile, actions, and ping reaction test
+// 2. Home page presenting Elijah Roman F. Mercado's profile, actions, and centered ping reaction test
 const Home = () => {
   const { state } = useContext(ThemeContext);
   const navigate = useNavigate();
@@ -199,7 +199,7 @@ const Home = () => {
           </div>
         </div>
 
-        {/* 14. Ping reaction speed test with speed-based animal result */}
+        {/* 14. Centered ping reaction speed test with speed-based animal result */}
         <div
           style={{
             backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
@@ -208,6 +208,8 @@ const Home = () => {
             borderRadius: '10px',
             padding: '1.5rem',
             maxWidth: '520px',
+            margin: '0 auto',
+            textAlign: 'center',
           }}
         >
           <p
