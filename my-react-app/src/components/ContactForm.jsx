@@ -1,114 +1,165 @@
-import React, { useState, useRef } from 'react';
+import React, { forwardRef, useContext, useRef, useState } from 'react';
+import { ThemeContext } from '../context/ThemeContext';
 
+// 1. Custom text input forwarding ref for focus management
+const CustomTextInput = forwardRef(({ label, id, ...props }, ref) => (
+  <div style={{ marginBottom: '1rem' }}>
+    <label htmlFor={id} style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem' }}>
+      {label}
+    </label>
+    <input
+      ref={ref}
+      id={id}
+      type="text"
+      {...props}
+      style={{
+        width: '100%',
+        padding: '0.6rem 0.75rem',
+        borderRadius: '6px',
+        border: '1px solid #666',
+      }}
+    />
+  </div>
+));
+
+CustomTextInput.displayName = 'CustomTextInput';
+
+// 2. Guestbook & Survey form covering text, textarea, select, checkbox, and radio inputs
 const ContactForm = () => {
+  const { state } = useContext(ThemeContext);
   const nameInputRef = useRef(null);
+
   const [formData, setFormData] = useState({
     name: '',
-    purpose: 'Project Collaboration',
-    replyMethod: 'Email',
     message: '',
+    role: 'Recruiter / OJT Coordinator',
+    updatesOptIn: false,
+    favoriteVibe: 'P5R + APC Clean UI',
   });
-  const [submitted, setSubmitted] = useState(false);
 
+  // 3. Update state immutably using spread operator
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: type === 'checkbox' ? checked : value,
     }));
   };
 
+  // 4. Focus name field programmatically via useRef
+  const handleFocusName = () => {
+    nameInputRef.current?.focus();
+  };
+
+  // 5. Submit form with alert and without page reload
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    alert(
+      `Thanks, ${formData.name || 'Guest'}! Role: ${formData.role} | Vibe: ${formData.favoriteVibe} | Updates: ${formData.updatesOptIn ? 'Yes' : 'No'}`
+    );
   };
 
   return (
-    <section style={{ maxWidth: '600px', padding: '2rem 0' }}>
-      <h2>Connect with Me</h2>
-      <p style={{ marginBottom: '1.25rem', opacity: 0.9 }}>
-        Want to collaborate on a project, talk tech, or just say hi? Send a message below.
+    <section className="container" style={{ maxWidth: '680px' }}>
+      <p style={{ color: '#f2a900', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '0.85rem' }}>
+        Guestbook &amp; OJT Inquiry
       </p>
+      <h2 style={{ margin: '0.35rem 0 1.25rem' }}>Get in Touch</h2>
 
-      <button
-        type="button"
-        onClick={() => nameInputRef.current?.focus()}
-        style={{ marginBottom: '1rem', padding: '0.4rem 0.8rem', cursor: 'pointer' }}
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
+          color: state.darkMode ? '#f5f3ee' : '#141416',
+          border: state.darkMode ? '1px solid #333338' : '2px solid #141416',
+          borderTop: '4px solid #d91c24',
+          borderRadius: '10px',
+          padding: '1.5rem',
+        }}
       >
-        Quick Focus: Name Field
-      </button>
-
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <input
+        {/* Text input via forwardRef */}
+        <CustomTextInput
           ref={nameInputRef}
-          type="text"
+          id="guest-name"
+          label="Your Name"
           name="name"
-          placeholder="Your Name"
+          placeholder="Enter your name"
           value={formData.name}
           onChange={handleChange}
           required
-          style={{ padding: '0.75rem', borderRadius: '6px', border: '1px solid #ccc' }}
         />
 
-        <label htmlFor="purpose" style={{ fontWeight: 'bold' }}>
-          Purpose:
-        </label>
-        <select
-          id="purpose"
-          name="purpose"
-          value={formData.purpose}
-          onChange={handleChange}
-          style={{ padding: '0.75rem', borderRadius: '6px', border: '1px solid #ccc' }}
-        >
-          <option value="Project Collaboration">Project Collaboration</option>
-          <option value="Study Group / Coursework">Study Group / Coursework</option>
-          <option value="General Inquiry">General Inquiry</option>
-        </select>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <span style={{ fontWeight: 'bold' }}>Preferred Reply:</span>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <input
-              type="radio"
-              name="replyMethod"
-              value="Email"
-              checked={formData.replyMethod === 'Email'}
-              onChange={handleChange}
-            />
-            Email
+        {/* Select dropdown */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label htmlFor="guest-role" style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem' }}>
+            Visitor Type
           </label>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-            <input
-              type="radio"
-              name="replyMethod"
-              value="LinkedIn"
-              checked={formData.replyMethod === 'LinkedIn'}
-              onChange={handleChange}
-            />
-            LinkedIn
-          </label>
+          <select
+            id="guest-role"
+            name="role"
+            value={formData.role}
+            onChange={handleChange}
+            style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px' }}
+          >
+            <option value="Recruiter / OJT Coordinator">Recruiter / OJT Coordinator</option>
+            <option value="Fellow APC Student">Fellow APC Student</option>
+            <option value="Faculty / Reviewer">Faculty / Reviewer</option>
+            <option value="Visitor">Visitor</option>
+          </select>
         </div>
 
-        <textarea
-          name="message"
-          placeholder="Write your message here..."
-          rows="5"
-          value={formData.message}
-          onChange={handleChange}
-          required
-          style={{ padding: '0.75rem', borderRadius: '6px', border: '1px solid #ccc' }}
-        />
+        {/* Radio buttons */}
+        <fieldset style={{ border: 'none', marginBottom: '1rem' }}>
+          <legend style={{ fontWeight: 600, marginBottom: '0.4rem' }}>Portfolio Style Feedback</legend>
+          {['P5R + APC Clean UI', 'Dark Mode Contrast', 'Project & Gallery Layout'].map((option) => (
+            <label key={option} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginRight: '1rem', marginBottom: '0.35rem' }}>
+              <input
+                type="radio"
+                name="favoriteVibe"
+                value={option}
+                checked={formData.favoriteVibe === option}
+                onChange={handleChange}
+              />
+              <span>{option}</span>
+            </label>
+          ))}
+        </fieldset>
 
-        <button type="submit" className="btn-primary" style={{ alignSelf: 'flex-start' }}>
-          Send Message
-        </button>
+        {/* Textarea */}
+        <div style={{ marginBottom: '1rem' }}>
+          <label htmlFor="guest-message" style={{ display: 'block', fontWeight: 600, marginBottom: '0.35rem' }}>
+            Message / Guestbook Note
+          </label>
+          <textarea
+            id="guest-message"
+            name="message"
+            rows="4"
+            placeholder="Write a note, feedback, or internship inquiry..."
+            value={formData.message}
+            onChange={handleChange}
+            style={{ width: '100%', padding: '0.6rem 0.75rem', borderRadius: '6px' }}
+          />
+        </div>
+
+        {/* Checkbox */}
+        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.25rem' }}>
+          <input
+            type="checkbox"
+            name="updatesOptIn"
+            checked={formData.updatesOptIn}
+            onChange={handleChange}
+          />
+          <span>Send me future portfolio updates</span>
+        </label>
+
+        {/* Submit & Ref focus actions */}
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <button type="submit" className="btn-primary">Submit Guestbook</button>
+          <button type="button" className="btn-gold" onClick={handleFocusName}>
+            Focus Name Input
+          </button>
+        </div>
       </form>
-
-      {submitted && (
-        <p style={{ marginTop: '1rem', color: '#2e7d32', fontWeight: 'bold' }}>
-          Thanks, {formData.name}! Your message ({formData.purpose}) has been recorded.
-        </p>
-      )}
     </section>
   );
 };
