@@ -27,12 +27,7 @@ const Home = () => {
   const timeoutRef = useRef(null);
   const startTimeRef = useRef(null);
 
-  // 5. Shared button action for the three hero buttons
-  const handleSharedAction = () => {
-    navigate('/projects');
-  };
-
-  // 6. Clear pending timer cleanly
+  // 5. Clear pending timer cleanly
   const clearDelayTimer = () => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
@@ -44,7 +39,7 @@ const Home = () => {
     return () => clearDelayTimer();
   }, []);
 
-  // 7. Start waiting phase with randomized delay before green/ready trigger
+  // 6. Start waiting phase with randomized delay before green/ready trigger
   const startPingTest = () => {
     clearDelayTimer();
     const delayMs = 1000 + Math.floor(Math.random() * 2000);
@@ -58,7 +53,7 @@ const Home = () => {
     }, delayMs);
   };
 
-  // 8. Handle clicking the reaction pad
+  // 7. Handle clicking the reaction pad
   const handlePadClick = () => {
     if (phase === 'idle' || phase === 'early' || phase === 'result') {
       startPingTest();
@@ -81,7 +76,7 @@ const Home = () => {
 
   const animalMatch = pingMs !== null ? getAnimalByPing(pingMs) : null;
 
-  // 9. Pad appearance based on current reaction phase
+  // 8. Pad appearance based on current reaction phase
   let padBg = '#003366';
   let padLabel = 'Click to Start Reaction Test';
   if (phase === 'waiting') {
@@ -129,12 +124,12 @@ const Home = () => {
           Elijah Roman F. Mercado
         </h1>
 
-        {/* 10. Simple short description focused on fullstack learning and Python */}
+        {/* 9. Simple short description focused on fullstack learning and Python */}
         <p style={{ maxWidth: '720px', opacity: 0.92, marginBottom: '1.25rem' }}>
           Aspiring fullstack developer learning web development with React and working with Python.
         </p>
 
-        {/* 11. Contact details and profile links */}
+        {/* 10. Contact details and profile links */}
         <div
           style={{
             display: 'flex',
@@ -179,21 +174,33 @@ const Home = () => {
           </span>
         </div>
 
-        {/* 12. Three blue buttons sharing identical color, clean edges, and identical handler */}
+        {/* 11. Three unified blue buttons each navigating to its matching route */}
         <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
-          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+          <button
+            type="button"
+            className="btn-unified"
+            onClick={() => navigate('/projects')}
+          >
             Explore Projects
           </button>
-          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+          <button
+            type="button"
+            className="btn-unified"
+            onClick={() => navigate('/gallery')}
+          >
             View Photo Gallery
           </button>
-          <button type="button" className="btn-unified" onClick={handleSharedAction}>
+          <button
+            type="button"
+            className="btn-unified"
+            onClick={() => navigate('/contact')}
+          >
             Guestbook &amp; Contact
           </button>
         </div>
       </div>
 
-      {/* 13. Centered ping reaction speed test with speed-based animal result */}
+      {/* 12. Centered ping reaction speed test with speed-based animal result */}
       <div
         style={{
           backgroundColor: state.darkMode ? '#1b1b1f' : '#ffffff',
